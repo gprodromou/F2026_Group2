@@ -54,3 +54,15 @@ test('calories by day and workouts by type match the fixed dataset', () => {
     { exerciseType: 'Swimming', workouts: 1 },
   ]);
 });
+
+// Test 3 (NFR07, NFR08): the dashboard query uses the index from 004_indexes.sql instead of reading the whole table.
+// EXPLAIN QUERY PLAN asks SQLite how it would run the query, without running it.
+test('the dashboard queries use the workouts index, not a full table scan', () => {
+  const plan = db
+    .prepare('EXPLAIN QUERY PLAN SELECT COUNT(*) FROM workouts WHERE user_id = ? AND workout_date BETWEEN ? AND ?')
+    .all(anna, '2026-11-01', '2026-11-30')
+    .map((step) => step.detail)
+    .join(' ');
+
+  expect(plan).toContain('idx_workouts_user_date');
+});

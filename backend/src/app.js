@@ -78,6 +78,25 @@ app.use('/workouts', requireAuth, requireRole('user'), require('./routes/workout
 app.use('/goals', requireAuth, requireRole('user'), require('./routes/goals'));
 
 
+// The dashboard numbers (db/stats.js).
+const stats = require('./db/stats');
+
+// GET /stats?from=2026-11-01&to=2026-11-30: the logged-in user's totals and chart data for that period (RQ14, RQ15).
+// Without from or to, the period has no start or no end, so it covers everything.
+// We pass the id from the token, so a user only gets their own numbers (NFR03).
+// Temporary route: Marius's routes/stats.js replaces it when he mounts his router at /stats.
+app.get('/stats', requireAuth, requireRole('user'), (req, res) => {
+  const from = req.query.from || '0000-01-01';
+  const to = req.query.to || '9999-12-31';
+  const userId = req.user.user_id;
+  res.json({
+    totals: stats.getTotals(userId, from, to),
+    caloriesByDay: stats.getCaloriesByDay(userId, from, to),
+    workoutsByType: stats.getWorkoutsByType(userId, from, to),
+  });
+});
+
+
 // Error handling (middleware/errors.js).
 // These two lines MUST stay after all the routes: Express checks everything from top to bottom,
 // so it only reaches these when no route above answered (notFound) or something broke (errorHandler).

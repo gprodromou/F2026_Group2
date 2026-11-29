@@ -93,6 +93,11 @@ router.post('/login', async (req, res) => {
   if (!correct) {
     return res.status(401).json({ error: 'Wrong email or password' });
   }
+  // 3b. A deactivated account cannot log in (RQ18). 403: we know who you are, but you are not allowed.
+  // Checked after the password, so a stranger can't use this to find out which emails are deactivated.
+  if (user.account_status === 'deactivated') {
+    return res.status(403).json({ error: 'This account is deactivated' });
+  }
 
   // 4. 2FA check (UC14): if this user has 2FA on (totp_enabled is 1),
   //    they must also send the 6-digit code from their phone app.

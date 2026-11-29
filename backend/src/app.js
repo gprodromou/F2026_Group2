@@ -64,6 +64,10 @@ app.use('/admin/exercise-plans', requireAuth, requireRole('admin'), require('./r
 // The admin routes for goal templates (routes/admin.goalTemplates.js), behind the same two guards.
 app.use('/admin/goal-templates', requireAuth, requireRole('admin'), require('./routes/admin.goalTemplates'));
 
+// The admin routes for user accounts (routes/admin.users.js): list, open, deactivate and delete (RQ17, RQ18, UC10).
+// Behind the same two guards, so an ordinary user's token gets 403.
+app.use('/admin/users', requireAuth, requireRole('admin'), require('./routes/admin.users'));
+
 // The workout routes (routes/workouts.js), at /workouts.
 // requireAuth runs first, so only logged-in users can use them (401 without a token).
 // requireRole('user') keeps admins out (403): workouts and goals belong to normal users (NFR02).

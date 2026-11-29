@@ -32,6 +32,13 @@ function checkGoal(body) {
   if (!body.targetDate) {
     return 'Target date is required';
   }
+  // NFR04 (demo feedback, Prof Costas): a goal cannot end in the past, on create or on edit.
+  // Today as text like '2026-11-29', the same format as targetDate, so comparing them as text puts them in date order.
+  // Today itself is allowed.
+  const today = new Date().toISOString().slice(0, 10);
+  if (body.targetDate < today) {
+    return 'Target date cannot be in the past';
+  }
   return null;
 }
 

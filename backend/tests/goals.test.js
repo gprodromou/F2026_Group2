@@ -5,6 +5,8 @@
 const request = require('supertest');
 const db = require('../src/db/connection');
 const { migrate } = require('../src/db/migrate');
+const { verifyToken } = require('../src/auth/jwt');
+const goals = require('../src/db/goals');
 
 // Make the tables in the test database, then load the app.
 migrate(db);
@@ -97,11 +99,13 @@ test('edit a goal returns 200, and a reached goal is completed', async () => {
 });
 
 // Test 8: a goal whose date has passed and was not reached is expired.
+// The route now refuses past dates (NFR04), so this old goal is saved straight into the database, like a goal that was set long ago and whose date has since passed.
 test('a goal with a past date that was not reached is expired', async () => {
   const old = { goalType: 'workouts', targetValue: 50, targetDate: '2020-01-01' };
-  const created = await request(app).post('/goals').set('Authorization', 'Bearer ' + annaToken).send(old);
+  const annaId = verifyToken(annaToken).user_id;
+  const oldGoalId = goals.createGoal(annaId, old);
 
-  const res = await request(app).get('/goals/' + created.body.goalId).set('Authorization', 'Bearer ' + annaToken);
+  const res = await request(app).get('/goals/' + oldGoalId).set('Authorization', 'Bearer ' + annaToken);
   expect(res.body.status).toBe('expired');
 });
 

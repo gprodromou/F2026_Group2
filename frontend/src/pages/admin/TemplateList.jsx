@@ -1,9 +1,10 @@
-// in one table, each row with a Delete button.
+// in one table (Bogdan C's DataTable since week 7: sortable columns, 10 rows a page), each row with a Delete button.
 // Delete first asks "Are you sure?" and only calls the API after the admin confirms.
 
 import { useEffect, useState } from 'react';
 import { useApi } from '../../api/client';
 import { Button, Modal } from '../../components/ui';
+import DataTable from '../../components/admin/DataTable';
 
 // The two kinds of template: their label, their endpoint, and the names of their columns in the database.
 const KINDS = {
@@ -71,6 +72,25 @@ export default function TemplateList() {
     setToDelete(null); // close the confirmation window
   }
 
+  // The table's columns. Kind shows the label ("Exercise plan" / "Goal") and sorts by it too.
+  // Actions has no sorting: it only holds the Delete button.
+  const columns = [
+    { key: 'name', label: 'Name' },
+    { key: 'kind', label: 'Kind', render: (row) => KINDS[row.kind].label, sortValue: (row) => KINDS[row.kind].label },
+    { key: 'type', label: 'Type' },
+    { key: 'description', label: 'Description' },
+    {
+      key: 'actions',
+      label: 'Actions',
+      sortable: false,
+      render: (row) => (
+        <Button variant="secondary" onClick={() => setToDelete(row)}>
+          Delete
+        </Button>
+      ),
+    },
+  ];
+
   if (loading) return <p>Loading templates...</p>;
 
   return (
@@ -79,36 +99,16 @@ export default function TemplateList() {
 
       {error && <p role="alert">{error}</p>}
 
-      {rows.length === 0 ? (
-        <p>No templates yet.</p>
-      ) : (
-        <table>
-          <thead>
-            <tr>
-              <th>Name</th>
-              <th>Kind</th>
-              <th>Type</th>
-              <th>Description</th>
-              <th>Actions</th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((row) => (
-              <tr key={`${row.kind}-${row.id}`}>
-                <td>{row.name}</td>
-                <td>{KINDS[row.kind].label}</td>
-                <td>{row.type}</td>
-                <td>{row.description}</td>
-                <td>
-                  <Button variant="secondary" onClick={() => setToDelete(row)}>
-                    Delete
-                  </Button>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      )}
+      {/* Bogdan C's DataTable (week 7): click a column title to sort, Previous / Next to page. */}
+      <DataTable
+        caption="All templates"
+        columns={columns}
+        rows={rows}
+        rowKey={(row) => `${row.kind}-${row.id}`}
+        pageSize={10}
+        emptyText="No templates yet."
+        initialSort={{ key: 'name', direction: 'asc' }}
+      />
 
       {/* The confirmation window. "Close" (from Modal) cancels, "Yes, delete" goes ahead. */}
       <Modal open={toDelete !== null} title="Delete template" onClose={() => setToDelete(null)}>

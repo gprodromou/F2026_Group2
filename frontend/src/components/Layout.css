@@ -151,6 +151,9 @@
 .layout__main {
   flex: 1;
   width: 100%;
+  /* The padding counts inside the 100%, like in AppShell.css. Without it the frame was
+     32px wider than the window and full-width content (the admin table) stuck out on the right. */
+  box-sizing: border-box;
   max-width: var(--content-max-width);
   margin: 0 auto;
   padding: var(--space-6) var(--space-4);

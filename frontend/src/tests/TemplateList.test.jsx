@@ -73,3 +73,14 @@ test('the list shows no Edit button (it comes back with the form in week 7)', as
   expect(screen.queryByText('Edit')).toBeNull();
   expect(screen.getAllByText('Delete').length).toBe(2);
 });
+test('the templates sit in the shared DataTable: sorted by name, and a click on Name turns the order round', async () => {
+  showScreen();
+  await screen.findByText('Leg day');
+  const names = () => screen.getAllByRole('row').slice(1).map((row) => row.cells[0].textContent);
+
+  expect(screen.getByRole('table', { name: 'All templates' })).toBeTruthy();
+  expect(names()).toEqual(['Leg day', 'Run 5 km']);           // A to Z when the screen opens
+
+  fireEvent.click(screen.getByRole('button', { name: /^Name/ }));
+  expect(names()).toEqual(['Run 5 km', 'Leg day']);           // Z to A after one click
+});

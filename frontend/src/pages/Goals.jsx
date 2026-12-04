@@ -304,7 +304,7 @@ function GoalItem({ goal, open, onToggle, onChanged, onDeleted }) {
     setBusy(true);
     setError('');
     try {
-      await updateGoal(api, goal.goal_id, { targetValue: targetNumber(goal.goal_type, target), targetDate: partsToIso(date) });
+      await updateGoal(api, goal.goal_id, { goalType: goal.goal_type, targetValue: targetNumber(goal.goal_type, target), targetDate: partsToIso(date) });
       setMode('view');
       onChanged();
     } catch (e) {

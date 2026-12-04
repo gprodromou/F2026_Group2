@@ -38,7 +38,9 @@ export async function listGoalsWithProgress(api) {
 // routes or field names are different, change them HERE only; the goals page calls
 // these three functions and nothing else.
 //   POST   /goals       { goalType, targetValue, targetDate }  -> the new goal
-//   PUT    /goals/:id   { targetValue, targetDate }            -> the changed goal
+//   PUT    /goals/:id   { goalType, targetValue, targetDate }  -> { updated: true }
+//          (Bogdan C, week 7: Marius's PUT checks the whole goal again, goalType included,
+//           and answered 400 "goalType must be ..." when it was missing, so editing a goal failed.)
 //   DELETE /goals/:id                                          -> nothing
 // goalType is 'calories' | 'duration' | 'workouts' (lib/goalTypes.js); targetValue is a
 // number (kcal, minutes or workouts); targetDate is 'YYYY-MM-DD'. No user id is sent:
@@ -48,8 +50,8 @@ export function createGoal(api, { goalType, targetValue, targetDate }) {
   return api.post('/goals', { goalType, targetValue, targetDate });
 }
 
-export function updateGoal(api, goalId, { targetValue, targetDate }) {
-  return api.put(`/goals/${goalId}`, { targetValue, targetDate });
+export function updateGoal(api, goalId, { goalType, targetValue, targetDate }) {
+  return api.put(`/goals/${goalId}`, { goalType, targetValue, targetDate });
 }
 
 export function deleteGoal(api, goalId) {

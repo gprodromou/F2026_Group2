@@ -50,6 +50,10 @@ function fakeServer({ goals = GOALS, listStatus = 200, failProgressFor = [] } = 
     }
     if (one && method === 'PUT') {
       const body = JSON.parse(options.body);
+      // Like Marius's real route: the whole goal is checked again, goalType included.
+      if (!['calories', 'duration', 'workouts'].includes(body.goalType)) {
+        return reply(400, { error: 'goalType must be calories, duration or workouts' });
+      }
       rows = rows.map((g) => (g.goal_id === Number(one[1])
         ? { ...g, target_value: body.targetValue, target_date: body.targetDate } : g));
       return reply(200, {});
@@ -239,7 +243,7 @@ describe('Update and Delete', () => {
     await waitFor(() => expect(calls('PUT')).toHaveLength(1));
     const [url, options] = calls('PUT')[0];
     expect(url).toBe('/goals/2');
-    expect(JSON.parse(options.body)).toEqual({ targetValue: 6000, targetDate: `${nextYear}-01-31` });
+    expect(JSON.parse(options.body)).toEqual({ goalType: 'calories', targetValue: 6000, targetDate: `${nextYear}-01-31` });
     expect(await screen.findByText('Burn 6,000 kcal')).toBeTruthy();
   });
 

@@ -21,6 +21,7 @@ import Goals from './pages/Goals';             // Bogdan C, week 6
 import TemplateList from './pages/admin/TemplateList'; // Andreas, week 5
 import TemplateForm from './pages/admin/TemplateForm'; // Andreas, week 7
 import ExercisePlans from './pages/ExercisePlans';     // Andreas, week 7
+import Users from './pages/admin/Users';               // Yanna, week 7
 
 export const routes = [
   // Goals and History have their own frame (AppShell: logo, three-line menu, title, footer),
@@ -44,6 +45,7 @@ export const routes = [
           { path: 'templates', element: <TemplateList /> },
           { path: 'templates/new', element: <TemplateForm /> },            // create a template
           { path: 'templates/:kind/:id/edit', element: <TemplateForm /> }, // edit one
+          { path: 'users', element: <Users /> },             // user accounts (RQ17, RQ18, UC10)
         ],
       },
       // Must stay last: any address that matches nothing shows NotFound.

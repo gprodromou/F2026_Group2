@@ -1,0 +1,17 @@
+/* Users.css: the admin users screen (week 7). Tokens only (tokens.css).
+   The table itself is styled by DataTable.css; the frame by AdminLayout.css. */
+
+.admin-users {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.admin-users h1 { margin: 0; }
+
+/* Suspend / Reactivate and Delete side by side in the Actions cell */
+.admin-users__actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}

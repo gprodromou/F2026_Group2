@@ -17,9 +17,9 @@ import RequireAdmin from '../../components/RequireAdmin';
 import './AdminLayout.css';
 
 // The admin pages, in the order the navigation shows them.
-// The users screen (Users.jsx, RQ17/RQ18) is added here when it is built on Bogdan C's DataTable.
 export const ADMIN_SECTIONS = [
   { to: '/admin/templates', label: 'Templates' }, // Andreas, weeks 5-7
+  { to: '/admin/users', label: 'Users' },         // Yanna, week 7 (RQ17, RQ18)
 ];
 
 export default function AdminLayout() {

@@ -38,7 +38,7 @@ export class ApiError extends Error {
 
 // Sends one request. Works without React, so it can be tested on its own.
 //   path            for example '/workouts' (the backend's routes)
-//   method          'GET', 'POST', 'PUT' or 'DELETE'
+//   method          'GET', 'POST', 'PUT', 'PATCH' or 'DELETE'
 //   body            any object; sent as JSON
 //   onUnauthorized  called when a request WITH a token gets 401
 // Returns the JSON answer, or throws an ApiError.
@@ -92,6 +92,7 @@ export function useApi() {
       get: send('GET'),
       post: send('POST'),
       put: send('PUT'),
+      patch: send('PATCH'), // week 7: the admin users screen suspends an account with PATCH
       del: send('DELETE'),
     };
   }, [signOut, navigate]);

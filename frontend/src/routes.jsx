@@ -19,6 +19,7 @@ import WorkoutNew from './pages/WorkoutNew';
 import WorkoutList from './pages/WorkoutList';
 import Goals from './pages/Goals';             // Bogdan C, week 6
 import TemplateList from './pages/admin/TemplateList'; // Andreas, week 5
+import Users from './pages/admin/Users';               // Yanna, week 7
 
 export const routes = [
   // Goals and History have their own frame (AppShell: logo, three-line menu, title, footer),
@@ -39,6 +40,7 @@ export const routes = [
           // /admin on its own opens the first admin page instead of "Page not found".
           { index: true, element: <Navigate to="/admin/templates" replace /> },
           { path: 'templates', element: <TemplateList /> },
+          { path: 'users', element: <Users /> },             // user accounts (RQ17, RQ18, UC10)
         ],
       },
       // Must stay last: any address that matches nothing shows NotFound.

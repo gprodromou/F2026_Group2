@@ -2,7 +2,7 @@
 // The API is replaced by a fake, so no server is needed.
 
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
-import { MemoryRouter } from 'react-router-dom';
+import { MemoryRouter, Routes, Route } from 'react-router-dom';
 import TemplateList from '../pages/admin/TemplateList';
 
 // The fake API: get gives back one exercise plan and one goal template, del records the call.
@@ -67,12 +67,37 @@ test('closing the confirmation does not delete', async () => {
   expect(screen.getByText('Run 5 km')).toBeTruthy();
 });
 
-test('the list shows no Edit button (it comes back with the form in week 7)', async () => {
-  showScreen();
+test('Edit opens the form for that template', async () => {
+  render(
+    <MemoryRouter initialEntries={['/admin/templates']}>
+      <Routes>
+        <Route path="/admin/templates" element={<TemplateList />} />
+        <Route path="/admin/templates/:kind/:id/edit" element={<p>edit form</p>} />
+      </Routes>
+    </MemoryRouter>
+  );
   await screen.findByText('Leg day');
-  expect(screen.queryByText('Edit')).toBeNull();
-  expect(screen.getAllByText('Delete').length).toBe(2);
+  expect(screen.getAllByText('Edit').length).toBe(2);
+
+  fireEvent.click(screen.getAllByText('Edit')[0]); // the Leg day row (A to Z, so it is first)
+  expect(screen.getByText('edit form')).toBeTruthy();
 });
+
+test('Add template opens an empty form', async () => {
+  render(
+    <MemoryRouter initialEntries={['/admin/templates']}>
+      <Routes>
+        <Route path="/admin/templates" element={<TemplateList />} />
+        <Route path="/admin/templates/new" element={<p>new form</p>} />
+      </Routes>
+    </MemoryRouter>
+  );
+  await screen.findByText('Leg day');
+
+  fireEvent.click(screen.getByText('Add template'));
+  expect(screen.getByText('new form')).toBeTruthy();
+});
+
 test('the templates sit in the shared DataTable: sorted by name, and a click on Name turns the order round', async () => {
   showScreen();
   await screen.findByText('Leg day');

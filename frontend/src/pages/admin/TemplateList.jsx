@@ -1,7 +1,9 @@
-// in one table (Bogdan C's DataTable since week 7: sortable columns, 10 rows a page), each row with a Delete button.
+// in one table (Bogdan C's DataTable since week 7: sortable columns, 10 rows a page), each row with an Edit and a Delete button.
 // Delete first asks "Are you sure?" and only calls the API after the admin confirms.
+// Edit and "Add template" open the template form (TemplateForm.jsx, week 7).
 
 import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useApi } from '../../api/client';
 import { Button, Modal } from '../../components/ui';
 import DataTable from '../../components/admin/DataTable';
@@ -36,6 +38,7 @@ function toRows(kind, list) {
 
 export default function TemplateList() {
   const api = useApi();
+  const navigate = useNavigate();
 
   const [rows, setRows] = useState([]);       // all templates, both kinds
   const [loading, setLoading] = useState(true);
@@ -73,7 +76,7 @@ export default function TemplateList() {
   }
 
   // The table's columns. Kind shows the label ("Exercise plan" / "Goal") and sorts by it too.
-  // Actions has no sorting: it only holds the Delete button.
+  // Actions has no sorting: it only holds the Edit and Delete buttons.
   const columns = [
     { key: 'name', label: 'Name' },
     { key: 'kind', label: 'Kind', render: (row) => KINDS[row.kind].label, sortValue: (row) => KINDS[row.kind].label },
@@ -84,9 +87,14 @@ export default function TemplateList() {
       label: 'Actions',
       sortable: false,
       render: (row) => (
-        <Button variant="secondary" onClick={() => setToDelete(row)}>
-          Delete
-        </Button>
+        <>
+          <Button variant="secondary" onClick={() => navigate(`/admin/templates/${row.kind}/${row.id}/edit`)}>
+            Edit
+          </Button>
+          <Button variant="secondary" onClick={() => setToDelete(row)}>
+            Delete
+          </Button>
+        </>
       ),
     },
   ];
@@ -96,6 +104,8 @@ export default function TemplateList() {
   return (
     <section>
       <h1>Templates</h1>
+
+      <Button onClick={() => navigate('/admin/templates/new')}>Add template</Button>
 
       {error && <p role="alert">{error}</p>}
 

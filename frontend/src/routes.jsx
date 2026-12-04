@@ -19,12 +19,15 @@ import WorkoutNew from './pages/WorkoutNew';
 import WorkoutList from './pages/WorkoutList';
 import Goals from './pages/Goals';             // Bogdan C, week 6
 import TemplateList from './pages/admin/TemplateList'; // Andreas, week 5
+import TemplateForm from './pages/admin/TemplateForm'; // Andreas, week 7
+import ExercisePlans from './pages/ExercisePlans';     // Andreas, week 7
 
 export const routes = [
   // Goals and History have their own frame (AppShell: logo, three-line menu, title, footer),
   // so they sit outside Layout: one header and one footer.
   { path: '/goals', element: <Goals /> },               // goals with progress (RQ11, UC07)
   { path: '/workouts', element: <WorkoutList /> },      // history (RQ07), same frame as Goals
+  { path: '/exercise-plans', element: <ExercisePlans /> }, // browse the admin's plans (RQ19), same frame
   {
     element: <Layout />,
     children: [
@@ -39,6 +42,8 @@ export const routes = [
           // /admin on its own opens the first admin page instead of "Page not found".
           { index: true, element: <Navigate to="/admin/templates" replace /> },
           { path: 'templates', element: <TemplateList /> },
+          { path: 'templates/new', element: <TemplateForm /> },            // create a template
+          { path: 'templates/:kind/:id/edit', element: <TemplateForm /> }, // edit one
         ],
       },
       // Must stay last: any address that matches nothing shows NotFound.

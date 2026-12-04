@@ -1,0 +1,93 @@
+/* DataTable.css: the admin table (Bogdan C, week 7). Only design tokens, no loose colours. */
+
+.data-table {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* On a phone the table scrolls inside this box instead of making the whole page scroll sideways. */
+.data-table__scroll {
+  overflow-x: auto;
+  border: var(--border-width-thin) solid var(--color-border-card);
+  border-radius: var(--radius-sm);
+  background: var(--color-white);
+}
+
+.data-table__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+}
+
+.data-table__caption {
+  text-align: left;
+  padding: var(--space-3) var(--space-4);
+  font-weight: var(--font-weight-bold);
+}
+
+.data-table__table th,
+.data-table__table td {
+  text-align: left;
+  padding: var(--space-2) var(--space-4);
+  border-bottom: var(--border-width-thin) solid var(--color-border-card);
+  vertical-align: middle;
+}
+
+.data-table__table thead th {
+  background: var(--color-bg-header);
+  font-weight: var(--font-weight-bold);
+  white-space: nowrap;
+}
+
+.data-table__table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.data-table__table tbody tr:hover td {
+  background: var(--menu-item-bg-hover, var(--color-green-100));
+}
+
+/* The column title is a real button, so it works with the keyboard (Tab + Enter). */
+.data-table__sort {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.data-table__sort:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus);
+  border-radius: var(--radius-sm);
+}
+
+.data-table__arrow {
+  font-size: var(--font-size-xs);
+  color: var(--color-accent);
+}
+
+.data-table__empty {
+  text-align: center;
+  color: var(--color-text-muted);
+  padding: var(--space-5);
+}
+
+.data-table__pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.data-table__status {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}

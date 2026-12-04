@@ -64,6 +64,10 @@ app.use('/admin/exercise-plans', requireAuth, requireRole('admin'), require('./r
 // The admin routes for goal templates (routes/admin.goalTemplates.js), behind the same two guards.
 app.use('/admin/goal-templates', requireAuth, requireRole('admin'), require('./routes/admin.goalTemplates'));
 
+// The admin routes for user accounts (routes/admin.users.js): list, open, deactivate and delete (RQ17, RQ18, UC10).
+// Behind the same two guards, so an ordinary user's token gets 403.
+app.use('/admin/users', requireAuth, requireRole('admin'), require('./routes/admin.users'));
+
 // The workout routes (routes/workouts.js), at /workouts.
 // requireAuth runs first, so only logged-in users can use them (401 without a token).
 // requireRole('user') keeps admins out (403): workouts and goals belong to normal users (NFR02).
@@ -72,6 +76,17 @@ app.use('/workouts', requireAuth, requireRole('user'), require('./routes/workout
 // The goal routes (routes/goals.js), at /goals.
 // requireAuth runs first, so only logged-in users can use them (401 without a token).
 app.use('/goals', requireAuth, requireRole('user'), require('./routes/goals'));
+
+
+// The statistics routes (routes/stats.js), at /stats (RQ14, RQ15).
+// They replace the temporary GET /stats; the answer of GET /stats stays the same.
+app.use('/stats', requireAuth, requireRole('user'), require('./routes/stats'));
+
+// The progress reports (routes/reports.js), at /reports (RQ14, RQ16).
+app.use('/reports', requireAuth, requireRole('user'), require('./routes/reports'));
+
+// The admin's performance report about a user (routes/admin.reports.js), admins only (RQ21).
+app.use('/admin/reports', requireAuth, requireRole('admin'), require('./routes/admin.reports'));
 
 
 // Error handling (middleware/errors.js).

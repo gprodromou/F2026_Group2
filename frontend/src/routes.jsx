@@ -1,13 +1,14 @@
 // routes.jsx: the router. It maps every URL to the page that shows it.
 // Two frames (layouts) are used, plus Goals, which brings its own frame (AppShell):
 //   Layout      - header with navigation + footer (Landing, workouts, NotFound)
+//     AdminLayout - inside Layout: the admin bar for every /admin page, admins only (week 7)
 //   AuthLayout  - centred logo + footer, no navigation (Login, Register)
 // To add a page later: import it and add one line to the right group.
 
-import { useRoutes } from 'react-router-dom';
+import { Navigate, useRoutes } from 'react-router-dom';
 import Layout from './components/Layout';
 import AuthLayout from './components/AuthLayout';
-import RequireAdmin from './components/RequireAdmin';
+import AdminLayout from './pages/admin/AdminLayout'; // Yanna, week 7
 import Landing from './pages/Landing';     // Andreas, week 1
 import NotFound from './pages/NotFound';   // Andreas, week 1
 import Register from './pages/Register';
@@ -29,8 +30,17 @@ export const routes = [
     children: [
       { path: '/', element: <Landing /> },
       { path: '/workouts/new', element: <WorkoutNew /> },
-      // Admin only: RequireAdmin sends everyone else away.
-      { path: '/admin/templates', element: <RequireAdmin><TemplateList /></RequireAdmin> },
+      // Admin only (week 7): AdminLayout is the frame of every admin page and sends
+      // everyone who is not an administrator away, so the pages inside need no guard of their own.
+      {
+        path: '/admin',
+        element: <AdminLayout />,
+        children: [
+          // /admin on its own opens the first admin page instead of "Page not found".
+          { index: true, element: <Navigate to="/admin/templates" replace /> },
+          { path: 'templates', element: <TemplateList /> },
+        ],
+      },
       // Must stay last: any address that matches nothing shows NotFound.
       { path: '*', element: <NotFound /> },
     ],

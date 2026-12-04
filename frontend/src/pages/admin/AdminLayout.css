@@ -1,0 +1,48 @@
+/* AdminLayout.css: the frame of the admin pages (week 7). Tokens only (tokens.css).
+   The site header and footer come from Layout; this adds the admin bar above the page. */
+
+.admin-layout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+/* "Administration" on the left, the admin links on the right, a petrol line under both */
+.admin-layout__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  padding-bottom: var(--space-2);
+  border-bottom: calc(var(--border-width-thin) * 2) solid var(--color-accent);
+}
+
+.admin-layout__label {
+  margin: 0;
+  font-size: var(--font-size-lg);
+  font-style: italic;
+  font-weight: var(--font-weight-bold);
+}
+
+.admin-layout__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.admin-layout__link {
+  padding: var(--space-1) var(--space-3);
+  border: var(--border-width-thin) solid var(--color-accent);
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  text-decoration: none;
+}
+.admin-layout__link:hover { background: var(--btn-secondary-bg-hover); }
+.admin-layout__link:focus-visible { outline: none; box-shadow: var(--shadow-focus); }
+
+/* NavLink adds .active to the link of the page being shown */
+.admin-layout__link.active {
+  background: var(--color-accent);
+  color: var(--color-text-on-primary);
+}

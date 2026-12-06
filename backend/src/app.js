@@ -59,6 +59,9 @@ app.get('/me', requireAuth, (req, res) => {
 // The admin routes for exercise plan templates (routes/admin.exercisePlans.js).
 // requireAuth reads the token, then requireRole('admin') refuses anyone who is not an admin (403).
 const { requireRole } = require('./middleware/role');
+// The guard that shuts out deactivated and deleted accounts (middleware/active.js, RQ18, NFR02).
+// Used on the normal user routes below, after requireRole('user').
+const { requireActiveUser } = require('./middleware/active');
 app.use('/admin/exercise-plans', requireAuth, requireRole('admin'), require('./routes/admin.exercisePlans'));
 
 // The admin routes for goal templates (routes/admin.goalTemplates.js), behind the same two guards.
@@ -71,19 +74,19 @@ app.use('/admin/users', requireAuth, requireRole('admin'), require('./routes/adm
 // The workout routes (routes/workouts.js), at /workouts.
 // requireAuth runs first, so only logged-in users can use them (401 without a token).
 // requireRole('user') keeps admins out (403): workouts and goals belong to normal users (NFR02).
-app.use('/workouts', requireAuth, requireRole('user'), require('./routes/workouts'));
+app.use('/workouts', requireAuth, requireRole('user'), requireActiveUser, require('./routes/workouts'));
 
 // The goal routes (routes/goals.js), at /goals.
 // requireAuth runs first, so only logged-in users can use them (401 without a token).
-app.use('/goals', requireAuth, requireRole('user'), require('./routes/goals'));
+app.use('/goals', requireAuth, requireRole('user'), requireActiveUser, require('./routes/goals'));
 
 
 // The statistics routes (routes/stats.js), at /stats (RQ14, RQ15).
 // They replace the temporary GET /stats; the answer of GET /stats stays the same.
-app.use('/stats', requireAuth, requireRole('user'), require('./routes/stats'));
+app.use('/stats', requireAuth, requireRole('user'), requireActiveUser, require('./routes/stats'));
 
 // The progress reports (routes/reports.js), at /reports (RQ14, RQ16).
-app.use('/reports', requireAuth, requireRole('user'), require('./routes/reports'));
+app.use('/reports', requireAuth, requireRole('user'), requireActiveUser, require('./routes/reports'));
 
 // The admin's performance report about a user (routes/admin.reports.js), admins only (RQ21).
 app.use('/admin/reports', requireAuth, requireRole('admin'), require('./routes/admin.reports'));

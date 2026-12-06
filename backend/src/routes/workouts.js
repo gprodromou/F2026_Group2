@@ -10,6 +10,8 @@
 
 const express = require('express');
 const workouts = require('../db/workouts');
+// The goal queries, to tell the user which goals a new workout counts towards (RQ13, UC07).
+const goals = require('../db/goals');
 // NFR04: the input checks run before the add and edit routes (middleware/validate.js, schemas/workout.js).
 const { validate } = require('../middleware/validate');
 const { checkWorkout } = require('../schemas/workout');
@@ -32,9 +34,15 @@ function makeWorkout(body) {
 router.post('/', validate(checkWorkout), (req, res) => {
   const body = req.body || {};
 
-  // Save it and send back the new id.
+    // Save it.
   const workoutId = workouts.createWorkout(req.user.user_id, makeWorkout(body));
-  res.status(201).json({ workoutId: Number(workoutId) });
+
+  // The goals this workout counts towards, with their new progress (demo feedback from Prof Costas).
+  // It runs after the save, so the progress already includes this workout.
+  const countsTowards = goals.findGoalsForWorkout(req.user.user_id, body.workoutDate);
+
+  // Send back the new id and those goals. An empty list means no current goal covers this date.
+  res.status(201).json({ workoutId: Number(workoutId), goals: countsTowards });
 });
 
 // ---------- LIST ----------

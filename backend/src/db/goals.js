@@ -96,5 +96,26 @@ function getGoalProgress(goalId, userId) {
   return { goalId: goal.goal_id, goalType: goal.goal_type, current, target: goal.target_value, percent, status };
 }
 
-// Export the six functions so app.js and Marius's backend/src/routes/goals.js can use them.
-module.exports = { createGoal, listGoals, getGoal, updateGoal, deleteGoal, getGoalProgress };
+// Function to find the goals a new workout counts towards (RQ13, UC07, demo feedback from Prof Costas).
+// A workout counts towards a goal when its date is between the day the goal was set and the goal's target date.
+// Called right after a workout is saved, so each goal's progress already includes that workout.
+function findGoalsForWorkout(userId, workoutDate) {
+  // Goals of this user whose dates cover the workout's date.
+  // Goals made before migration 003 have no start_date, so COALESCE treats them as started long ago.
+  const covering = db
+    .prepare(
+      `SELECT goal_id FROM goals
+       WHERE user_id = ? AND COALESCE(start_date, '0000-01-01') <= ? AND target_date >= ?`
+    )
+    .all(userId, workoutDate, workoutDate);
+
+  // For each one, the same progress the goals screen shows: current, target, percent and status.
+  // An expired goal is left out: the workout came too late to help it.
+  // A goal this workout just completed stays in, so the user sees they reached it.
+  return covering
+    .map((row) => getGoalProgress(row.goal_id, userId))
+    .filter((progress) => progress.status !== 'expired');
+}
+
+// Export the seven functions so app.js, Marius's routes/goals.js and routes/workouts.js can use them.
+module.exports = { createGoal, listGoals, getGoal, updateGoal, deleteGoal, getGoalProgress, findGoalsForWorkout };

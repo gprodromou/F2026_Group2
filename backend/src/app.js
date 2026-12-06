@@ -88,6 +88,10 @@ app.use('/stats', requireAuth, requireRole('user'), requireActiveUser, require('
 // The progress reports (routes/reports.js), at /reports (RQ14, RQ16).
 app.use('/reports', requireAuth, requireRole('user'), requireActiveUser, require('./routes/reports'));
 
+// Change password (routes/password.js), at PUT /me/password (UC04, NFR01).
+// Same three guards as the other user routes: logged in, a normal user, and an active account.
+app.use('/me/password', requireAuth, requireRole('user'), requireActiveUser, require('./routes/password'));
+
 // The admin's performance report about a user (routes/admin.reports.js), admins only (RQ21).
 app.use('/admin/reports', requireAuth, requireRole('admin'), require('./routes/admin.reports'));
 

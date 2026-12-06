@@ -41,5 +41,13 @@ function saveTotpSecret(userId, secret) {
 function turnOnTwoFactor(userId) {
   db.prepare('UPDATE users SET totp_enabled = 1 WHERE user_id = ?').run(userId);
 }
+
+// Save a new password hash for a user (change password, UC04).
+// Like createUser, it only ever gets the hash, never the real password (NFR01).
+// Returns 1 if the user was found and changed, 0 if not.
+function updatePassword(userId, passwordHash) {
+  return db.prepare('UPDATE users SET password_hash = ? WHERE user_id = ?').run(passwordHash, userId).changes;
+}
+
 // Share all the functions, so the routes can use them.
-module.exports = { findUserByEmail, createUser, findUserById, saveTotpSecret, turnOnTwoFactor };
+module.exports = { findUserByEmail, createUser, findUserById, saveTotpSecret, turnOnTwoFactor, updatePassword };

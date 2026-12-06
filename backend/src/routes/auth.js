@@ -13,22 +13,20 @@ const users = require('../db/users');
 const admins = require('../db/admins');
 const password = require('../auth/password');
 const jwt = require('../auth/jwt');
+// NFR04: the input checks run before register (middleware/validate.js, schemas/register.js).
+const { validate } = require('../middleware/validate');
+const { checkRegister } = require('../schemas/register');
 // otplib: the library that checks the 6-digit 2FA codes.
 const { authenticator } = require('otplib');
 
 const router = express.Router();
 
 // ---------- REGISTER ----------
-router.post('/register', async (req, res) => {
+router.post('/register', validate(checkRegister), async (req, res) => {
   // The data the frontend sent (as JSON).
   const body = req.body || {};
 
-  // 1. Name, email and password must be filled in.
-  if (!body.name || !body.email || !body.password) {
-    return res.status(400).json({ error: 'Name, email and password are required' });
-  }
-
-  // 2. The email must not be used already (RQ02).
+  // 1. The email must not be used already (RQ02).
   // Emails are not case-sensitive: X@Mail.com and x@mail.com are the same address (RQ02).
   // So we always save and compare them in small letters, without spaces.
   body.email = body.email.trim().toLowerCase();
@@ -37,10 +35,10 @@ router.post('/register', async (req, res) => {
     return res.status(409).json({ error: 'This email is already registered' });
   }
 
-  // 3. Hash the password. We never save the real password (NFR01).
+  // 2. Hash the password. We never save the real password (NFR01).
   const passwordHash = await password.hashPassword(body.password);
 
-  // 4. Save the new user in the database.
+  // 3. Save the new user in the database.
   const userId = users.createUser({
     name: body.name,
     email: body.email,
@@ -50,7 +48,7 @@ router.post('/register', async (req, res) => {
     weight: body.weight,
   });
 
-  // 5. Answer 201 ("created") with the new user's id.
+  // 4. Answer 201 ("created") with the new user's id.
   res.status(201).json({ userId: userId });
 });
 

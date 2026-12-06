@@ -10,6 +10,9 @@
 
 const express = require('express');
 const workouts = require('../db/workouts');
+// NFR04: the input checks run before the add and edit routes (middleware/validate.js, schemas/workout.js).
+const { validate } = require('../middleware/validate');
+const { checkWorkout } = require('../schemas/workout');
 
 const router = express.Router();
 
@@ -26,13 +29,8 @@ function makeWorkout(body) {
 }
 
 // ---------- ADD ----------
-router.post('/', (req, res) => {
+router.post('/', validate(checkWorkout), (req, res) => {
   const body = req.body || {};
-
-  // Date, type and duration must be there.
-  if (!body.workoutDate || !body.exerciseType || !body.duration) {
-    return res.status(400).json({ error: 'Date, exercise type and duration are required' });
-  }
 
   // Save it and send back the new id.
   const workoutId = workouts.createWorkout(req.user.user_id, makeWorkout(body));
@@ -70,12 +68,8 @@ router.get('/:id', (req, res) => {
 });
 
 // ---------- EDIT ----------
-router.put('/:id', (req, res) => {
+router.put('/:id', validate(checkWorkout), (req, res) => {
   const body = req.body || {};
-
-  if (!body.workoutDate || !body.exerciseType || !body.duration) {
-    return res.status(400).json({ error: 'Date, exercise type and duration are required' });
-  }
 
   const changed = workouts.updateWorkout(Number(req.params.id), req.user.user_id, makeWorkout(body));
 

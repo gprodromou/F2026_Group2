@@ -16,3 +16,6 @@ node_modules/
 Thumbs.db
 # Windows (folder settings)
 desktop.ini
+
+# Database backups made by npm run backup. They hold real data, so they stay on each laptop.
+backups/

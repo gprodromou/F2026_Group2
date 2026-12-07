@@ -15,6 +15,7 @@ const goals = require('../db/goals');
 // NFR04: the input checks run before the add and edit routes (middleware/validate.js, schemas/workout.js).
 const { validate } = require('../middleware/validate');
 const { checkWorkout } = require('../schemas/workout');
+const { checkPeriod } = require('../lib/dates');
 
 const router = express.Router();
 
@@ -25,7 +26,8 @@ function makeWorkout(body) {
     workoutDate: body.workoutDate,
     exerciseType: body.exerciseType,
     duration: body.duration,
-    caloriesBurned: body.caloriesBurned || null,
+    // 0 calories is a real value, so only a missing or empty value becomes null.
+    caloriesBurned: body.caloriesBurned == null || body.caloriesBurned === '' ? null : body.caloriesBurned,
     equipmentUsed: body.equipmentUsed || null,
   };
 }
@@ -47,6 +49,12 @@ router.post('/', validate(checkWorkout), (req, res) => {
 
 // ---------- LIST ----------
 router.get('/', (req, res) => {
+  // The dates of the filter must be real dates, and from cannot be after to (NFR04).
+  const error = checkPeriod(req.query.from, req.query.to);
+  if (error) {
+    return res.status(400).json({ error: error });
+  }
+
   // All my workouts.
   let list = workouts.listWorkouts(req.user.user_id);
 

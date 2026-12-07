@@ -1,5 +1,5 @@
 // twofactor.js: the routes for 2FA (login with a code from your phone, UC14).
-// SETUP  (POST /auth/2fa/setup):  makes a secret key for the user -> answer 200 + the key
+// SETUP  (POST /auth/2fa/setup):  makes a secret key for the user -> answer 200 + the key (409 if 2FA is already on)
 // ENABLE (POST /auth/2fa/enable): checks the 6-digit code from the phone app
 // if the code its right -> answer 200 (2FA is now on)
 // if the code its code wrong -> answer 400
@@ -8,8 +8,8 @@
 
 const express = require('express');
 
-// otplib: the library that makes and checks the 6-digit codes.
-const { authenticator } = require('otplib');
+// The 6-digit 2FA code maker and checker (lib/totp.js, a small setup of the otplib library).
+const { authenticator } = require('../lib/totp');
 
 const users = require('../db/users');
 
@@ -26,6 +26,11 @@ const router = express.Router();
 router.post('/setup', requireAuth, requireRole('user'), (req, res) => {
   // 1. Find the logged-in user.
   const user = users.findUserById(req.user.user_id);
+
+  // 1b. If 2FA is already on, a new key would lock the user out of their phone app, so we refuse (409).
+  if (user.totp_enabled === 1) {
+    return res.status(409).json({ error: '2FA is already on' });
+  }
 
   // 2. Make a new random secret key and save it in the database.
   const secret = authenticator.generateSecret();

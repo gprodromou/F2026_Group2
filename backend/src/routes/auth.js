@@ -16,8 +16,8 @@ const jwt = require('../auth/jwt');
 // NFR04: the input checks run before register (middleware/validate.js, schemas/register.js).
 const { validate } = require('../middleware/validate');
 const { checkRegister } = require('../schemas/register');
-// otplib: the library that checks the 6-digit 2FA codes.
-const { authenticator } = require('otplib');
+// The 6-digit 2FA code checker (lib/totp.js, a small setup of the otplib library).
+const { authenticator } = require('../lib/totp');
 
 const router = express.Router();
 

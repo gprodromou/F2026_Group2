@@ -7,6 +7,7 @@
 
 const express = require('express');
 const stats = require('../db/stats');
+const { checkPeriod } = require('../lib/dates');
 
 const router = express.Router();
 
@@ -24,6 +25,11 @@ function trendRow(userId, from, to) {
 // TOTALS FOR A PERIOD (RQ14, RQ15)
 // Without from or to, the period has no start or no end, so it covers everything.
 router.get('/', (req, res) => {
+  // Dates that are not real dates (or a start after the end) are refused with 400 (NFR04).
+  const error = checkPeriod(req.query.from, req.query.to);
+  if (error) {
+    return res.status(400).json({ error: error });
+  }
   const from = req.query.from || '0000-01-01';
   const to = req.query.to || '9999-12-31';
   const userId = req.user.user_id;

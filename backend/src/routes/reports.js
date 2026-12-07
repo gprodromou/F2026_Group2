@@ -11,6 +11,7 @@ const express = require('express');
 const stats = require('../db/stats');
 const reports = require('../db/reports');
 const { makeRecommendation } = require('../lib/recommendation');
+const { checkPeriod } = require('../lib/dates');
 
 const router = express.Router();
 
@@ -22,8 +23,10 @@ router.post('/', (req, res) => {
   if (!body.from || !body.to) {
     return res.status(400).json({ error: 'from and to dates are required' });
   }
-  if (body.from > body.to) {
-    return res.status(400).json({ error: 'from must be before to' });
+  // They must be real dates like 2026-11-30, and the start must not be after the end (NFR04).
+  const error = checkPeriod(body.from, body.to);
+  if (error) {
+    return res.status(400).json({ error: error });
   }
 
   // 2. Add up the user's workouts in the period.

@@ -10,6 +10,7 @@ const express = require('express');
 const admins = require('../db/admins');
 const stats = require('../db/stats');
 const { makeRecommendation } = require('../lib/recommendation');
+const { checkPeriod } = require('../lib/dates');
 
 const router = express.Router();
 
@@ -20,6 +21,12 @@ router.get('/:userId', (req, res) => {
   // 1. Both dates are needed.
   if (!from || !to) {
     return res.status(400).json({ error: 'from and to dates are required' });
+  }
+
+  // 1b. They must be real dates, and the start must not be after the end (NFR04).
+  const error = checkPeriod(from, to);
+  if (error) {
+    return res.status(400).json({ error: error });
   }
 
   // 2. The user must exist (getUser does not give back the password hash).

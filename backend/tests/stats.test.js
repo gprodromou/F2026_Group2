@@ -1,4 +1,4 @@
-// stats.test.js: checks the statistics routes (TC30, RQ14, RQ15).
+// stats.test.js: checks the statistics routes (TC39, RQ14, RQ15).
 // Uses the demo data from seed.js: 10 workouts in the last 3 weeks, 3030 calories, 410 minutes.
 
 const request = require('supertest');

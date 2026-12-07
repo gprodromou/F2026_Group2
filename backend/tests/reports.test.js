@@ -1,4 +1,4 @@
-// reports.test.js: checks the progress reports and the admin performance report (TC31, RQ16, RQ21).
+// reports.test.js: checks the progress reports and the admin performance report (TC40, RQ16, RQ21).
 // Uses the demo data from seed.js: 10 workouts in the last 3 weeks.
 
 const request = require('supertest');

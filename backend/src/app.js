@@ -92,6 +92,10 @@ app.use('/reports', requireAuth, requireRole('user'), requireActiveUser, require
 // Same three guards as the other user routes: logged in, a normal user, and an active account.
 app.use('/me/password', requireAuth, requireRole('user'), requireActiveUser, require('./routes/password'));
 
+// The user's own profile (routes/profile.js), at GET and PUT /profile (RQ05, UC04).
+// (GET /me above stays as it is: it only says who is logged in.)
+app.use('/profile', requireAuth, requireRole('user'), requireActiveUser, require('./routes/profile'));
+
 // The admin's performance report about a user (routes/admin.reports.js), admins only (RQ21).
 app.use('/admin/reports', requireAuth, requireRole('admin'), require('./routes/admin.reports'));
 

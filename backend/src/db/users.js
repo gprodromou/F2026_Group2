@@ -49,5 +49,16 @@ function updatePassword(userId, passwordHash) {
   return db.prepare('UPDATE users SET password_hash = ? WHERE user_id = ?').run(passwordHash, userId).changes;
 }
 
+// Change the profile of a user (RQ05, UC04).
+// A field that is undefined is not changed: COALESCE(?, name) means "the new value, or the old one if there is none".
+function updateProfile(userId, profile) {
+  const value = (v) => (v === undefined ? null : v);
+  return db
+    .prepare(
+      'UPDATE users SET name = COALESCE(?, name), date_of_birth = COALESCE(?, date_of_birth), height = COALESCE(?, height), weight = COALESCE(?, weight) WHERE user_id = ?'
+    )
+    .run(value(profile.name), value(profile.dateOfBirth), value(profile.height), value(profile.weight), userId).changes;
+}
+
 // Share all the functions, so the routes can use them.
-module.exports = { findUserByEmail, createUser, findUserById, saveTotpSecret, turnOnTwoFactor, updatePassword };
+module.exports = { findUserByEmail, createUser, findUserById, saveTotpSecret, turnOnTwoFactor, updatePassword, updateProfile };

@@ -96,6 +96,10 @@ app.use('/me/password', requireAuth, requireRole('user'), requireActiveUser, req
 // (GET /me above stays as it is: it only says who is logged in.)
 app.use('/profile', requireAuth, requireRole('user'), requireActiveUser, require('./routes/profile'));
 
+// Share an achievement (routes/share.js), at GET /share/goals/:id (UC09).
+// Same three guards as the goal routes: logged in, a normal user, and an active account.
+app.use('/share', requireAuth, requireRole('user'), requireActiveUser, require('./routes/share'));
+
 // The admin's performance report about a user (routes/admin.reports.js), admins only (RQ21).
 app.use('/admin/reports', requireAuth, requireRole('admin'), require('./routes/admin.reports'));
 

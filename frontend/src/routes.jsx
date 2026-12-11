@@ -21,6 +21,7 @@ import Goals from './pages/Goals';             // Bogdan C, week 6
 import TemplateList from './pages/admin/TemplateList'; // Andreas, week 5
 import TemplateForm from './pages/admin/TemplateForm'; // Andreas, week 7
 import ExercisePlans from './pages/ExercisePlans';     // Andreas, week 7
+import ShareAchievement from './pages/ShareAchievement'; // Andreas, week 9
 import Users from './pages/admin/Users';               // Yanna, week 7
 
 export const routes = [
@@ -29,6 +30,7 @@ export const routes = [
   { path: '/goals', element: <Goals /> },               // goals with progress (RQ11, UC07)
   { path: '/workouts', element: <WorkoutList /> },      // history (RQ07), same frame as Goals
   { path: '/exercise-plans', element: <ExercisePlans /> }, // browse the admin's plans (RQ19), same frame
+  { path: '/goals/:id/share', element: <ShareAchievement /> }, // share a completed goal (UC09), same frame
   {
     element: <Layout />,
     children: [

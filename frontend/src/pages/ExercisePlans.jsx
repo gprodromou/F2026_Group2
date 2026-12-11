@@ -6,7 +6,7 @@
 import { useEffect, useState } from 'react';
 import { Navigate } from 'react-router-dom';
 import AppShell from '../components/AppShell';
-import { Card } from '../components/ui';
+import { Card, Spinner, EmptyState } from '../components/ui';
 import { useAuth } from '../state/AuthContext';
 import { useApi } from '../api/client';
 
@@ -39,11 +39,14 @@ export default function ExercisePlans() {
 
   return (
     <AppShell title="Exercise Plans">
-      {loading && <p role="status">Loading exercise plans...</p>}
+      {/* Loading, error and empty states: Bogdan C's Spinner and EmptyState (week 8). */}
+      {loading && <Spinner label="Loading exercise plans..." />}
 
-      {error && <p role="alert">{error}</p>}
+      {error && <EmptyState tone="error" title="Could not load the exercise plans." message={error} />}
 
-      {!loading && !error && plans.length === 0 && <p>No exercise plans yet.</p>}
+      {!loading && !error && plans.length === 0 && (
+        <EmptyState title="No exercise plans yet." message="When an administrator publishes a plan, it appears here." />
+      )}
 
       {plans.length > 0 && (
         <ul className="plan-list" aria-label="Exercise plans">

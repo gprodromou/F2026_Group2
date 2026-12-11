@@ -16,7 +16,7 @@
 // again turns the order round (Z to A). Previous / Next move between pages.
 
 import { useMemo, useState } from 'react';
-import { Button } from '../ui';
+import { Button, EmptyState } from '../ui';
 import './DataTable.css';
 
 // The value a row is sorted by: the column's own sortValue if it has one, else row[key].
@@ -128,7 +128,9 @@ export default function DataTable({
           <tbody>
             {visible.length === 0 ? (
               <tr>
-                <td className="data-table__empty" colSpan={columns.length}>{emptyText}</td>
+                <td className="data-table__empty" colSpan={columns.length}>
+                  <EmptyState title={emptyText} />
+                </td>
               </tr>
             ) : (
               visible.map((row) => (

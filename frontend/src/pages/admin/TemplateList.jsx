@@ -5,7 +5,7 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useApi } from '../../api/client';
-import { Button, Modal } from '../../components/ui';
+import { Button, Modal, Spinner } from '../../components/ui';
 import DataTable from '../../components/admin/DataTable';
 
 // The two kinds of template: their label, their endpoint, and the names of their columns in the database.
@@ -99,7 +99,7 @@ export default function TemplateList() {
     },
   ];
 
-  if (loading) return <p>Loading templates...</p>;
+  if (loading) return <Spinner label="Loading templates..." />;
 
   return (
     <section>

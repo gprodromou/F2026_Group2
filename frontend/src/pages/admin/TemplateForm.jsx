@@ -9,7 +9,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useApi } from '../../api/client';
-import { Button, Input, FormError } from '../../components/ui';
+import { Button, Input, FormError, Spinner } from '../../components/ui';
 import { required, validateForm } from '../../lib/validate';
 
 // The two kinds of template: their endpoint, the label of their "type" field,
@@ -120,7 +120,7 @@ export default function TemplateForm() {
     }
   }
 
-  if (loading) return <p>Loading template...</p>;
+  if (loading) return <Spinner label="Loading template..." />;
 
   const info = KINDS[kind];
 

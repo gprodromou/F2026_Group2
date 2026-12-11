@@ -16,7 +16,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { useApi } from '../../api/client';
-import { Button, Input, Modal } from '../../components/ui';
+import { Button, Input, Modal, Spinner } from '../../components/ui';
 import DataTable from '../../components/admin/DataTable';
 import './Users.css';
 
@@ -122,7 +122,7 @@ export default function Users() {
     },
   ];
 
-  if (loading) return <p>Loading users...</p>;
+  if (loading) return <Spinner label="Loading users..." />;
 
   return (
     <section className="admin-users">

@@ -1,0 +1,44 @@
+/* Spinner.css: the loading state (Bogdan C, week 8). Only design tokens, no loose colours. */
+
+.spinner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+.spinner__circle {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  border: 3px solid var(--color-border-card);
+  border-top-color: var(--color-accent); /* the coloured part that turns */
+  animation: spinner-turn 0.8s linear infinite;
+}
+
+/* The small one, for a single row (e.g. one goal's progress). */
+.spinner--small {
+  padding: var(--space-1) 0;
+  justify-content: flex-start;
+  gap: var(--space-2);
+  font-size: var(--font-size-sm);
+}
+
+.spinner--small .spinner__circle {
+  width: 1rem;
+  height: 1rem;
+  border-width: 2px;
+}
+
+@keyframes spinner-turn {
+  to { transform: rotate(360deg); }
+}
+
+/* People who switched animations off in their system get a still circle; the text stays. */
+@media (prefers-reduced-motion: reduce) {
+  .spinner__circle { animation: none; }
+}

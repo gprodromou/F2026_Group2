@@ -25,7 +25,7 @@ import ProgressBar from '../components/ProgressBar';
 import DateSelect from '../components/DateSelect';
 import { formatTargetDate } from '../components/GoalCard';
 import { GoalIcon } from '../components/WorkoutIcons';
-import { Button, FormError } from '../components/ui';
+import { Button, FormError, Spinner, EmptyState } from '../components/ui';
 import { useAuth } from '../state/AuthContext';
 import { useApi } from '../api/client';
 import { listGoalsWithProgress, createGoal, updateGoal, deleteGoal } from '../api/goals';
@@ -370,10 +370,10 @@ function GoalItem({ goal, open, onToggle, onChanged, onDeleted }) {
                 </p>
                 <ProgressBar percent={progress.percent} status={status} label={`${name} progress`} />
               </>
+            ) : progress === null ? (
+              <p className="goal-progress__label">Progress is not available right now.</p>
             ) : (
-              <p className="goal-progress__label">
-                {progress === null ? 'Progress is not available right now.' : 'Loading progress...'}
-              </p>
+              <Spinner size="small" label="Loading progress..." />
             )}
           </div>
         )}
@@ -470,12 +470,11 @@ export default function Goals() {
           <div className="goals-box">
             <FormError message={error} />
 
-            {loading && goals.length === 0 && (
-              <p className="goals-message" role="status">Loading your goals…</p>
-            )}
+            {/* Loading and empty states: Bogdan C's Spinner and EmptyState (week 8). */}
+            {loading && goals.length === 0 && <Spinner label="Loading your goals…" />}
 
             {!loading && !error && goals.length === 0 && (
-              <p className="goals-message">You have not set any goals yet. Add your first one on the left.</p>
+              <EmptyState title="You have not set any goals yet." message="Add your first one on the left." />
             )}
 
             {goals.length > 0 && (

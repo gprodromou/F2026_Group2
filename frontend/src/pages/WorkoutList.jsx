@@ -17,7 +17,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, Navigate } from 'react-router-dom';
 import FilterBar from '../components/FilterBar';
 import AppShell from '../components/AppShell';
-import { FormError } from '../components/ui';
+import { FormError, Spinner, EmptyState } from '../components/ui';
 import { useAuth } from '../state/AuthContext';
 import { useApi } from '../api/client';
 import { listWorkouts } from '../api/workouts';
@@ -135,17 +135,15 @@ export default function WorkoutList() {
 
         <FormError message={error} />
 
-        {loading && workouts.length === 0 && !error && (
-          <p className="history-message" role="status">Loading your workouts…</p>
-        )}
+        {/* Loading and empty states: Bogdan C's Spinner and EmptyState (week 8). */}
+        {loading && workouts.length === 0 && !error && <Spinner label="Loading your workouts…" />}
 
         {!loading && !error && workouts.length === 0 && (
-          <div className="history-message history-message--empty">
-            <p>{filtered ? 'No workouts match these filters.' : 'You have not logged any workouts yet.'}</p>
-            {!filtered && (
-              <Link className="history-button" to="/workouts/new">Log your first workout</Link>
-            )}
-          </div>
+          <EmptyState
+            title={filtered ? 'No workouts match these filters.' : 'You have not logged any workouts yet.'}
+            message={filtered ? 'Try a wider date range or another type.' : undefined}
+            action={!filtered && <Link className="history-button" to="/workouts/new">Log your first workout</Link>}
+          />
         )}
 
         {workouts.length > 0 && (

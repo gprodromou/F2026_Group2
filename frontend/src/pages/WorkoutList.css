@@ -47,6 +47,12 @@
   min-width: 0;
 }
 
+/* week 8 (Bogdan C): the calories line chart takes the whole width under the tiles and bars */
+.history-summary__line {
+  flex: 1 1 100%;
+  min-width: 0;
+}
+
 .history-tiles {
   display: flex;
   flex-wrap: wrap;

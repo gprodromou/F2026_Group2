@@ -1,0 +1,93 @@
+/* charts.css: the bar and line charts (Bogdan C, week 8). Only design tokens. */
+
+.chart { margin: 0; min-width: 0; }
+
+.chart__caption,
+.chart__axis-title {
+  margin-top: var(--space-2);
+  font-size: var(--font-size-sm);
+  font-style: italic;
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+/* ---------- bar chart (the look of Yanna's week 7 history bars) ---------- */
+
+.bar-chart__bars {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bar-chart__bar {
+  display: grid;
+  grid-template-columns: minmax(0, 12rem) minmax(0, 1fr) 5rem;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--font-size-sm);
+}
+
+.bar-chart__label { overflow-wrap: anywhere; }
+
+.bar-chart__track {
+  display: block;
+  height: var(--space-5);
+  border-radius: var(--space-3);
+  background: color-mix(in srgb, var(--color-ink) 12%, transparent);
+}
+
+.bar-chart__fill {
+  display: block;
+  height: 100%;
+  border-radius: var(--space-3);
+  background: var(--color-pink-700);
+}
+
+.bar-chart__value {
+  font-weight: var(--font-weight-bold);
+  text-align: right;
+}
+
+@media (max-width: 64rem) {
+  .bar-chart__bar { grid-template-columns: minmax(0, 9rem) minmax(0, 1fr) 4.5rem; }
+}
+
+/* ---------- line chart ---------- */
+
+.line-chart__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.line-chart__grid { stroke: color-mix(in srgb, var(--color-ink) 12%, transparent); stroke-width: 1; }
+.line-chart__axis { stroke: var(--color-text-muted); stroke-width: 1.5; }
+
+.line-chart__tick-label {
+  font-size: 13px;
+  fill: var(--color-text-muted);
+}
+
+.line-chart__axis-title {
+  font-size: 13px;
+  font-style: italic;
+  fill: var(--color-text-muted);
+}
+
+.line-chart__line {
+  fill: none;
+  stroke: var(--color-pink-700);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.line-chart__point {
+  fill: var(--color-white);
+  stroke: var(--color-pink-700);
+  stroke-width: 2.5;
+}

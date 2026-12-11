@@ -9,13 +9,16 @@
 //   - States: loading, error (the message stays, the old list stays), empty list, and
 //     "nothing matches your filters" (with the filters still on screen to change).
 //   - The type dropdown shows the form's types plus any custom type the user typed with "Other".
-//   - A summary (number of workouts, total time, total calories) and a bar chart of the time
-//     per workout type are worked out from the workouts that are shown, so they follow the filters.
+//   - A summary (number of workouts, total time, total calories), a bar chart of the time
+//     per workout type and a line chart of the calories per day are worked out from the
+//     workouts that are shown, so they follow the filters. The two charts are Bogdan C's
+//     BarChart and LineChart (components/charts, week 8), which the dashboard can reuse.
 //   - The page sits in AppShell: big title, three-line menu button, light footer.
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, Navigate } from 'react-router-dom';
 import FilterBar from '../components/FilterBar';
+import { BarChart, LineChart } from '../components/charts';
 import AppShell from '../components/AppShell';
 import { FormError, Spinner, EmptyState } from '../components/ui';
 import { useAuth } from '../state/AuthContext';
@@ -80,6 +83,20 @@ export function summarise(workouts) {
   };
 }
 
+// Calories burned per day, oldest day first, for the line chart (Bogdan C, week 8).
+// Workouts on the same day are added together; workouts with no calories are left out.
+// [{ workout_date: '2026-11-12', calories_burned: 450 }, ...] -> [{ label: '12 Nov', value: 450 }, ...]
+export function caloriesByDay(workouts) {
+  const perDay = new Map();
+  workouts.forEach((w) => {
+    if (w.calories_burned == null) return;
+    perDay.set(w.workout_date, (perDay.get(w.workout_date) || 0) + (Number(w.calories_burned) || 0));
+  });
+  return [...perDay.keys()]
+    .sort()
+    .map((day) => ({ label: formatDate(day).replace(/ \d{4}$/, ''), value: perDay.get(day) }));
+}
+
 export default function WorkoutList() {
   const { isSignedIn } = useAuth();
   const api = useApi();
@@ -125,6 +142,7 @@ export default function WorkoutList() {
 
   const filtered = !isEmptyFilter(filter);
   const summary = summarise(workouts);
+  const calorieDays = caloriesByDay(workouts); // for the line chart
 
   return (
     <AppShell title="Workout History">
@@ -171,19 +189,25 @@ export default function WorkoutList() {
 
               <div className="history-summary__chart">
                 <h2 className="history-panel__title">Time by workout type (minutes)</h2>
-                <ul className="history-bars" aria-label="Minutes by workout type">
-                  {summary.bars.map((bar) => (
-                    <li className="history-bar" key={bar.type}>
-                      <span className="history-bar__label">{bar.type}</span>
-                      <span className="history-bar__track" aria-hidden="true">
-                        {/* width is the only dynamic value: the bar's share of the longest bar */}
-                        <span className="history-bar__fill" style={{ width: `${bar.percent}%` }} />
-                      </span>
-                      <span className="history-bar__value">{bar.minutes} min</span>
-                    </li>
-                  ))}
-                </ul>
+                <BarChart
+                  title="Minutes by workout type"
+                  data={summary.bars.map((bar) => ({ label: bar.type, value: bar.minutes }))}
+                  formatValue={(v) => `${v} min`}
+                />
               </div>
+
+              {calorieDays.length > 0 && (
+                <div className="history-summary__line">
+                  <h2 className="history-panel__title">Calories burned per day</h2>
+                  <LineChart
+                    title="Calories burned per day"
+                    data={calorieDays}
+                    xTitle="Day"
+                    yTitle="Calories (kcal)"
+                    formatValue={(v) => `${v.toLocaleString('en-US')} kcal`}
+                  />
+                </div>
+              )}
             </section>
 
             <p className="history-count" aria-live="polite">

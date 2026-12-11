@@ -269,3 +269,14 @@ describe('summarise', () => {
     expect(summarise([ROWS[2]]).calories).toBeNull();
   });
 });
+
+test('the history screen draws the calories line chart from the workouts shown (Bogdan C, week 8)', async () => {
+  fakeServer();
+  renderScreen();
+  await screen.findByRole('list', { name: 'Your workouts' });
+
+  // 2 Nov 300 kcal and 10 Nov 450 kcal; the Boxing workout has no calories, so its day is left out
+  const chart = screen.getByRole('img', { name: /Calories burned per day/ });
+  expect(chart.getAttribute('aria-label')).toBe('Calories burned per day. 2 Nov: 300 kcal, 10 Nov: 450 kcal');
+  expect(within(chart).getByText('Calories (kcal)')).toBeTruthy();
+});

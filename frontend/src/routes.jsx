@@ -23,6 +23,7 @@ import TemplateForm from './pages/admin/TemplateForm'; // Andreas, week 7
 import ExercisePlans from './pages/ExercisePlans';     // Andreas, week 7
 import ShareAchievement from './pages/ShareAchievement'; // Andreas, week 9
 import Users from './pages/admin/Users';               // Yanna, week 7
+import Profile from './pages/Profile';                 // Yanna, week 8
 
 export const routes = [
   // Goals and History have their own frame (AppShell: logo, three-line menu, title, footer),
@@ -31,6 +32,8 @@ export const routes = [
   { path: '/workouts', element: <WorkoutList /> },      // history (RQ07), same frame as Goals
   { path: '/exercise-plans', element: <ExercisePlans /> }, // browse the admin's plans (RQ19), same frame
   { path: '/goals/:id/share', element: <ShareAchievement /> }, // share a completed goal (UC09), same frame
+    // Profile and settings (RQ05, UC04), same frame. /account, not /profile: /profile is the API address.
+  { path: '/account', element: <Profile /> },
   {
     element: <Layout />,
     children: [

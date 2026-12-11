@@ -19,7 +19,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import LogoutButton from './LogoutButton';
 import { useAuth } from '../state/AuthContext';
-import { SIGNED_IN_LINKS, ADMIN_LINKS } from './Nav';
+import { SIGNED_IN_LINKS, ADMIN_LINKS, PROFILE_LINKS } from './Nav';
 import './SiteMenu.css';
 
 const TWO_FACTOR_SETUP_PATH = '/two-factor/setup';
@@ -35,8 +35,7 @@ export default function SiteMenu() {
   const { isSignedIn, user } = useAuth();
   const isAdmin = isSignedIn && String(user.role).toLowerCase() === 'admin';
   let links = PUBLIC_LINKS;
-  if (isSignedIn) links = isAdmin ? [...SIGNED_IN_LINKS, ...ADMIN_LINKS] : SIGNED_IN_LINKS;
-  const [open, setOpen] = useState(false);
+  if (isSignedIn) links = isAdmin ? [...SIGNED_IN_LINKS, ...ADMIN_LINKS] : [...SIGNED_IN_LINKS, ...PROFILE_LINKS];  const [open, setOpen] = useState(false);
   const openButton = useRef(null);
   const closeButton = useRef(null);
   const wasOpen = useRef(false);

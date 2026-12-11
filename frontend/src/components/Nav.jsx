@@ -19,6 +19,9 @@ import LogoutButton from './LogoutButton';
 import { useAuth } from '../state/AuthContext';
 
 const SIGNED_OUT_LINKS = [{ to: '/', label: 'Home', end: true }];
+// Week 8 (Yanna): My Profile, for normal users only. Administrators have no profile
+// (the server answers 403 on /profile for them), so they never see this link.
+export const PROFILE_LINKS = [{ to: '/account', label: 'My Profile' }];
 export const SIGNED_IN_LINKS = [
   { to: '/', label: 'Home', end: true },
   { to: '/workouts/new', label: 'Log Workout' },
@@ -27,6 +30,7 @@ export const SIGNED_IN_LINKS = [
 ];
 // Admin opens Andreas's templates screen (week 5). It used to point at /admin, which has
 // no page and showed "Page not found" (fixed for the demo, week 7).
+// Week 8 (Yanna): My Profile, for normal users only. Administrators have no profile
 export const ADMIN_LINKS = [{ to: '/admin/templates', label: 'Admin' }]; // shown to administrators only
 
 // The items under "Services": each scrolls to its card in the Services section.
@@ -65,7 +69,7 @@ export default function Nav() {
 
   // Pick the links for the current state.
   let links = SIGNED_OUT_LINKS;
-  if (isSignedIn) links = SIGNED_IN_LINKS;
+  if (isSignedIn) links = [...SIGNED_IN_LINKS, ...PROFILE_LINKS];
   if (isAdmin) links = [...SIGNED_IN_LINKS, ...ADMIN_LINKS];
 
   return (

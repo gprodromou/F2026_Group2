@@ -25,6 +25,7 @@ const BACKEND = 'http://localhost:3000'; // the PORT in backend/.env
 const API_PREFIXES = [
   'health', 'auth', 'me', 'workouts', 'goals', 'admin', // on main now
   'stats', 'reports', 'users', 'share',                 // planned (weeks 6 and 8)
+  'profile',                                            // week 8: GET and PUT /profile (Yanna)
 ];
 
 // Matches "/workouts", "/workouts/7" and "/workouts?from=..." but not "/workoutsXYZ".

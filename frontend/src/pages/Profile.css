@@ -1,0 +1,83 @@
+/* Profile.css: the profile and settings screen (Yanna, week 8). Tokens only (tokens.css).
+   The header, menu, title and footer come from AppShell. Same card look as the Goals page. */
+
+.profile-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+}
+.profile-page *,
+.profile-page *::before,
+.profile-page *::after { box-sizing: border-box; }
+
+.profile-page__side {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.profile-card {
+  min-width: 0;
+  padding: var(--space-4) var(--space-4) var(--space-5);
+  background: var(--color-bg-card-login);
+  border: var(--border-width) solid var(--color-border-card-login);
+  border-radius: calc(var(--card-radius) * 0.75);
+}
+
+/* "My details" / "Password" / "Two-factor login", italic, with a line under them */
+.profile-card__title {
+  width: fit-content;
+  margin: 0 auto var(--space-4);
+  padding: 0 var(--space-3) var(--space-1);
+  border-bottom: calc(var(--border-width-thin) * 2) solid var(--color-accent);
+  text-align: center;
+  font-size: var(--font-size-xl);
+  font-style: italic;
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-tight);
+}
+
+.profile-card__text {
+  margin: 0 0 var(--space-3);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-base);
+}
+
+.profile-form {
+  display: grid;
+  gap: var(--space-2);
+}
+
+/* height and weight side by side */
+.profile-form__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+
+/* the email is shown but cannot be typed in */
+.profile-form input[readonly] {
+  color: var(--color-text-muted);
+  cursor: default;
+}
+
+.profile-card__saved {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-accent);
+}
+
+.profile-card__actions {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-2);
+}
+
+/* phone width: one column (NFR05) */
+@media (max-width: 48rem) {
+  .profile-page { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 30rem) {
+  .profile-form__row { grid-template-columns: minmax(0, 1fr); }
+}

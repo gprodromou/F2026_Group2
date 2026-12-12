@@ -9,6 +9,8 @@
 const express = require('express');
 const users = require('../db/users');
 const password = require('../auth/password');
+// The shortest password we accept, the same number register uses (schemas/register.js).
+const { MIN_PASSWORD } = require('../schemas/register');
 
 const router = express.Router();
 
@@ -20,10 +22,15 @@ router.put('/', (req, res) => {
     return res.status(400).json({ error: 'Current and new password are required' });
   }
 
-  // 2. The current password must be right, so someone at an unlocked computer can't change it.
+  // 2a. The current password must be right, so someone at an unlocked computer can't change it.
   const user = users.findUserById(req.user.user_id);
   if (!password.checkPassword(body.currentPassword, user.password_hash)) {
     return res.status(400).json({ error: 'Current password is wrong' });
+  }
+
+    // 2b. The new password must have at least 8 characters, the same rule as register (NFR04).
+  if (String(body.newPassword).length < MIN_PASSWORD) {
+    return res.status(400).json({ error: 'New password must have at least 8 characters' });
   }
 
   // 3. Save only the hash of the new password (NFR01).

@@ -1,0 +1,42 @@
+# ci.yml: GitHub Actions runs all the automated tests on every push to main (and on pull requests).
+# GitHub starts a fresh Linux computer, downloads the code, installs the libraries and runs npm test.
+# If a test fails, the commit gets a red cross on GitHub; if all pass, a green tick.
+# The backend and the frontend are two separate jobs, so they run at the same time.
+
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend   # every "run" step below happens inside backend/
+    steps:
+      - uses: actions/checkout@v6    # download the code of this commit
+      - uses: actions/setup-node@v6  # install Node.js, the same main version as on our laptops
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - run: npm ci                  # install the exact library versions from package-lock.json
+      - run: npm test                # the tests get their own secret and in-memory database (tests/setup.js)
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm test

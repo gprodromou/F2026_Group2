@@ -41,9 +41,6 @@ app.get('/health', (req, res) => {
 // The register and login routes (routes/auth.js), at /auth/register and /auth/login.
 app.use('/auth', require('./routes/auth'));
 
-// The 2FA routes (routes/twofactor.js), at /auth/2fa/setup and /auth/2fa/enable.
-app.use('/auth/2fa', require('./routes/twofactor'));
-
 // The login guard (middleware/auth.js).
 const { requireAuth } = require('./middleware/auth');
 
@@ -62,6 +59,12 @@ const { requireRole } = require('./middleware/role');
 // The guard that shuts out deactivated and deleted accounts (middleware/active.js, RQ18, NFR02).
 // Used on the normal user routes below, after requireRole('user').
 const { requireActiveUser } = require('./middleware/active');
+
+// The 2FA routes (routes/twofactor.js), at /auth/2fa/setup and /auth/2fa/enable.
+// Moved here, under the guards, so they can use requireActiveUser like the other user routes (RQ18, NFR02):
+// a deactivated or deleted account can no longer turn on 2FA with an old token.
+app.use('/auth/2fa', requireAuth, requireRole('user'), requireActiveUser, require('./routes/twofactor'));
+
 app.use('/admin/exercise-plans', requireAuth, requireRole('admin'), require('./routes/admin.exercisePlans'));
 
 // The admin routes for goal templates (routes/admin.goalTemplates.js), behind the same two guards.

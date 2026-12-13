@@ -1,4 +1,5 @@
 // active.test.js: a deactivated or deleted account is shut out at once, even with a token from before (RQ18, NFR02).
+// Test 3 (week 9): the same is true for the 2FA routes.
 // tests/setup.js gives these tests an in-memory database and their own secret.
 
 const request = require('supertest');
@@ -34,6 +35,17 @@ test('a deleted account is refused with 401 even with its old token', async () =
   deleteUser(ben.id);
 
   const res = await request(app).get('/workouts').set('Authorization', `Bearer ${ben.token}`);
+  expect(res.status).toBe(401);
+  expect(res.body.error).toBe('This account is no longer active');
+});
+
+// Test 3 (RQ18, NFR02): Cara logs in, then an admin deactivates her. Her old token cannot turn on 2FA.
+// Before week 9 the 2FA routes did not use requireActiveUser, so this answered 200 with a new key.
+test('a deactivated account cannot set up 2FA with its old token', async () => {
+  const cara = await signUp('Cara', 'cara@example.com');
+  setAccountStatus(cara.id, 'deactivated');
+
+  const res = await request(app).post('/auth/2fa/setup').set('Authorization', `Bearer ${cara.token}`);
   expect(res.status).toBe(401);
   expect(res.body.error).toBe('This account is no longer active');
 });

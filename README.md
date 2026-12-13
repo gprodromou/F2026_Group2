@@ -37,3 +37,7 @@ The server runs at http://localhost:3000. To check it is working, open http://lo
 - `src/middleware/errors.js`: sends errors back as JSON (404 and 500)
 - `src/routes/auth.js` and `src/db/users.js`: register and login (Marius)
 - `tests/`: automated tests (Jest + Supertest)
+
+## API documentation
+
+Every backend route (address, who may use it, what to send, what comes back, errors) is described in [backend/API.md](backend/API.md).

@@ -21,6 +21,14 @@ const app = express();
 // Nothing uses it yet, but routes that receive data from the frontend (like saving a new workout) will need it.
 app.use(express.json());
 
+// The built website (middleware/site.js): a browser opening a page gets the React site,
+// an API call from the site's code goes on to the routes below. Production build that runs locally.
+// It must come BEFORE the routes, because pages and API routes share addresses such as /workouts.
+// If the website was not built (npm run build in frontend), this does nothing.
+const config = require('./config');
+const { serveSite } = require('./middleware/site');
+app.use(serveSite(config.frontendDist));
+
 // Health check: a quick way to see if the backend is alive.
 // Visit http://localhost:3000/health in the browser.
 app.get('/health', (req, res) => {

@@ -19,3 +19,7 @@ desktop.ini
 
 # Database backups made by npm run backup. They hold real data, so they stay on each laptop.
 backups/
+
+# The built website made by "npm run build" in the frontend folder.
+# Anyone can make it again from the source code, so it is not uploaded (like node_modules).
+dist/

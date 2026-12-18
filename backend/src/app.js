@@ -78,6 +78,10 @@ app.use('/admin/exercise-plans', requireAuth, requireRole('admin'), require('./r
 // The admin routes for goal templates (routes/admin.goalTemplates.js), behind the same two guards.
 app.use('/admin/goal-templates', requireAuth, requireRole('admin'), require('./routes/admin.goalTemplates'));
 
+// The exercise plans ordinary users can browse (routes/exercisePlans.js), read only (RQ19).
+// requireAuth only: any signed-in person may read the plans the admin published (401 without a token).
+app.use('/exercise-plans', requireAuth, require('./routes/exercisePlans'));
+
 // The admin routes for user accounts (routes/admin.users.js): list, open, deactivate and delete (RQ17, RQ18, UC10).
 // Behind the same two guards, so an ordinary user's token gets 403.
 app.use('/admin/users', requireAuth, requireRole('admin'), require('./routes/admin.users'));

@@ -23,3 +23,7 @@ backups/
 # The built website made by "npm run build" in the frontend folder.
 # Anyone can make it again from the source code, so it is not uploaded (like node_modules).
 dist/
+
+# Results the end-to-end tests (Playwright) write after each run. Made again every time.
+test-results/
+playwright-report/

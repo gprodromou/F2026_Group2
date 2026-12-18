@@ -7,12 +7,14 @@
 import { Link, Outlet } from 'react-router-dom';
 import SiteFooter from './SiteFooter';
 import SiteMenu from './SiteMenu';
+import SkipLink, { MAIN_CONTENT_ID } from './SkipLink';
 import './Layout.css'; // the logo, slogan and underline styles are shared with Layout
 import './AuthLayout.css';
 
 export default function AuthLayout() {
   return (
     <div className="auth-layout">
+      <SkipLink />
       <header className="auth-layout__header">
         <div className="layout__brand">
           <Link to="/" className="layout__logo">
@@ -24,7 +26,7 @@ export default function AuthLayout() {
         <SiteMenu />
       </header>
 
-      <div className="auth-layout__main">
+      <div id={MAIN_CONTENT_ID} tabIndex={-1} className="auth-layout__main">
         <Outlet />
       </div>
 

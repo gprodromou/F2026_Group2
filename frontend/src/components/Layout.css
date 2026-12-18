@@ -111,11 +111,13 @@
   text-decoration: none;
   white-space: nowrap;
 }
-.nav-dropdown__item:hover,
+.nav-dropdown__item:hover { background: var(--menu-item-bg-hover); color: var(--nav-link-color-hover); }
+/* week 9: a keyboard user got only a faint background; now the highlight plus the same ring as every other control */
 .nav-dropdown__item:focus-visible {
   outline: none;
   background: var(--menu-item-bg-hover);
   color: var(--nav-link-color-hover);
+  box-shadow: var(--shadow-focus);
 }
 
 .nav-link {
@@ -158,3 +160,8 @@
   margin: 0 auto;
   padding: var(--space-6) var(--space-4);
 }
+
+/* week 9: the skip link target is focused by the link, not by the user, so it needs no ring */
+.layout__main:focus,
+.auth-layout__main:focus,
+.app-shell__main:focus { outline: none; }

@@ -13,6 +13,11 @@
 // Choosing a month or year that makes the chosen day impossible (31 -> February) clears the day.
 // The calendar is a real <input type="date"> laid invisibly over the icon, so a click on the
 // icon opens the browser's own date picker; picking a date fills all three dropdowns.
+//
+// Keyboard (Bogdan C, week 9): the invisible date input is skipped by the Tab key (tabIndex -1).
+// Left in the Tab order it cost four stops (month, day, year and the picker button of the browser's
+// own date field) on an icon that is only 32px wide, and the keyboard focus was invisible on the last one.
+// A keyboard user does the same job with the three dropdowns, which are in the Tab order as before.
 
 import { MONTH_NAMES, daysInMonth, isoToParts, pad } from '../lib/dates';
 import './DateSelect.css';
@@ -80,6 +85,7 @@ export default function DateSelect({ ids, value, onChange, years, min, max, disa
           type="date"
           className="date-select__input"
           aria-label="Choose from a calendar"
+          tabIndex={-1}
           min={min}
           max={max}
           value={calendarValue}

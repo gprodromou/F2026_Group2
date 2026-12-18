@@ -1,6 +1,7 @@
 .modal-backdrop {
   position: fixed;
   inset: 0;
+  z-index: 30;   /* week 9: in front of the header menus (z-index 10, 20, 21) */
   display: flex;
   align-items: center;
   justify-content: center;
@@ -18,4 +19,5 @@
   border-radius: var(--radius-bubble);
   color: var(--color-text);
 }
+.modal:focus { outline: none; }   /* focus is put on the window itself when it opens (Modal.jsx) */
 .modal__title { margin: 0; font-size: var(--font-size-xl); line-height: var(--line-height-tight); }

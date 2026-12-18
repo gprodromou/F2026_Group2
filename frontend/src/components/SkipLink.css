@@ -1,0 +1,21 @@
+/* SkipLink.css: hidden until the keyboard focuses it. Tokens only (tokens.css). */
+
+.skip-link {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 40;   /* above the header, the menu and the pop-up windows */
+  padding: var(--btn-padding-y) var(--btn-padding-x);
+  border-radius: var(--btn-radius);
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+  font-size: var(--btn-font-size);
+  text-decoration: none;
+  /* moved off the screen, not display:none, so that the Tab key can still reach it */
+  transform: translateY(-300%);
+}
+.skip-link:focus {
+  transform: none;
+  outline: none;
+  box-shadow: var(--shadow-focus);
+}

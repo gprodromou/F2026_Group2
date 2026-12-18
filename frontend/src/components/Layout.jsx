@@ -8,6 +8,7 @@ import { Link, Outlet } from 'react-router-dom';
 import Nav from './Nav';
 import SiteFooter from './SiteFooter';
 import SiteMenu from './SiteMenu';
+import SkipLink, { MAIN_CONTENT_ID } from './SkipLink';
 import { useAuth } from '../state/AuthContext';
 import './Layout.css';
 
@@ -16,6 +17,7 @@ export default function Layout() {
 
   return (
     <div className="layout">
+      <SkipLink />
       <header className="layout__header">
         <div className="layout__brand">
           <Link to="/" className="layout__logo">
@@ -27,7 +29,7 @@ export default function Layout() {
         {isSignedIn ? <SiteMenu /> : <Nav />}
       </header>
 
-      <div className="layout__main">
+      <div id={MAIN_CONTENT_ID} tabIndex={-1} className="layout__main">
         <Outlet />
       </div>
 

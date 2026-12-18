@@ -13,12 +13,14 @@
 import { Link } from 'react-router-dom';
 import SiteFooter from './SiteFooter';
 import SiteMenu from './SiteMenu';
+import SkipLink, { MAIN_CONTENT_ID } from './SkipLink';
 import './Layout.css'; // the header, logo and slogan styles are shared with Layout
 import './AppShell.css';
 
 export default function AppShell({ title, children }) {
   return (
     <div className="app-shell">
+      <SkipLink />
       <header className="layout__header">
         <div className="layout__brand">
           <Link to="/" className="layout__logo">
@@ -30,7 +32,7 @@ export default function AppShell({ title, children }) {
         <SiteMenu />
       </header>
 
-      <main className="app-shell__main">
+      <main id={MAIN_CONTENT_ID} tabIndex={-1} className="app-shell__main">
         <h1 className="app-shell__title">{title}</h1>
         {children}
       </main>

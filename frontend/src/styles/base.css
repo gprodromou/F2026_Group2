@@ -1,0 +1,22 @@
+/* ==========================================================================
+   base.css: page-level fixes that every browser needs (Bogdan C, week 9)
+   Imported in App.jsx right after the design tokens. Tokens only, no loose numbers.
+   ========================================================================== */
+
+/* 1. The browser gives <body> an 8px margin of its own. It showed as a white strip around
+      the green page, and it made every page 16px taller than the window, so even short
+      pages got a scrollbar. Chrome and Firefox both do this, so it is switched off here. */
+body {
+  margin: 0;
+}
+
+/* 2. Focus rings in Windows High Contrast. Our rings are box-shadows (--shadow-focus), and
+      a high-contrast mode (Edge, Chrome and Firefox on Windows) removes shadows, so a
+      keyboard user would see no ring at all. In that mode the browser draws a real outline
+      instead. Normal mode is not touched. */
+@media (forced-colors: active) {
+  :focus-visible {
+    outline: var(--border-width-thin) solid CanvasText !important;
+    outline-offset: var(--border-width-thin);
+  }
+}
